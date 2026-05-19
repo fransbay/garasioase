@@ -71,6 +71,7 @@ export async function initDatabase() {
       priceTo REAL,
       durationMinutes INTEGER,
       benefits TEXT,
+      image TEXT,
       createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `);
@@ -145,9 +146,10 @@ export async function initDatabase() {
     await seedServices(db);
   }
 
-  // Migration: add isRead column to existing tables if missing
+  // Migration: add columns to existing tables if missing
   try { await db.exec('ALTER TABLE bookings ADD COLUMN isRead INTEGER DEFAULT 0'); } catch (e) { /* already exists */ }
   try { await db.exec('ALTER TABLE inquiries ADD COLUMN isRead INTEGER DEFAULT 0'); } catch (e) { /* already exists */ }
+  try { await db.exec('ALTER TABLE services ADD COLUMN image TEXT'); } catch (e) { /* already exists */ }
 
   console.log('Database initialized successfully');
 }
@@ -195,7 +197,8 @@ async function seedServices(db) {
       priceFrom: 150000,
       priceTo: 250000,
       durationMinutes: 60,
-      benefits: 'Diagnosis akurat, laporan detail, transparansi harga'
+      benefits: 'Diagnosis akurat, laporan detail, transparansi harga',
+      image: '/images/Servis Kaki-Kaki-1.jpeg'
     },
     {
       name: 'Ganti Shock Absorber',
@@ -205,17 +208,8 @@ async function seedServices(db) {
       priceFrom: 500000,
       priceTo: 1500000,
       durationMinutes: 120,
-      benefits: 'Kenyamanan berkendara kembali optimal, garansi spare part'
-    },
-    {
-      name: 'Wheel Alignment',
-      category: 'Pengaturan',
-      shortDescription: 'Pengaturan sudut roda untuk performa optimal',
-      fullDescription: 'Menggunakan alat laser alignment terbaru untuk mengatur sudut roda dengan presisi tinggi.',
-      priceFrom: 300000,
-      priceTo: 500000,
-      durationMinutes: 90,
-      benefits: 'Setir stabil, ban tahan lama, konsumsi bahan bakar efisien'
+      benefits: 'Kenyamanan berkendara kembali optimal, garansi spare part',
+      image: '/images/Servis Kaki-Kaki-3.jpeg'
     },
     {
       name: 'Perawatan Rem',
@@ -225,24 +219,70 @@ async function seedServices(db) {
       priceFrom: 250000,
       priceTo: 800000,
       durationMinutes: 75,
-      benefits: 'Keamanan berkendara terjamin, perpanjangan umur rem'
+      benefits: 'Keamanan berkendara terjamin, perpanjangan umur rem',
+      image: ''
     },
     {
-      name: 'Paket Servis Rutin 3 Bulan',
-      category: 'Paket',
-      shortDescription: 'Paket perawatan kendaraan berkala',
-      fullDescription: 'Paket hemat untuk perawatan berkala setiap 3 bulan termasuk inspeksi, ganti oli, dan perawatan dasar.',
-      priceFrom: 1000000,
-      priceTo: 2000000,
+      name: 'Rekondisi Racksteer EPS/Hidrolik',
+      category: 'Rekondisi',
+      shortDescription: 'Perbaikan racksteer elektrik dan hidrolik',
+      fullDescription: 'Bagian dari powersteering mobil dapat menimbulkan bunyi di jalan rusak untuk racksteer elektrik. Perbaikan kami meliputi perbaikan as steer dan pergantian Teflon/sealkit racksteer.',
+      priceFrom: 500000,
+      priceTo: 1500000,
+      durationMinutes: 180,
+      benefits: 'Setir kembali ringan, bebas bunyi, komponen awet',
+      image: '/images/Servis Kaki-Kaki-2.jpeg'
+    },
+    {
+      name: 'Rekondisi Shockbreaker',
+      category: 'Rekondisi',
+      shortDescription: 'Perbaikan shockbreaker bocor dan rusak',
+      fullDescription: 'Shockbreaker sebagai penahan utama guncangan mobil dapat rusak seiring waktu. Apabila kerusakan masih kecil kami dapat memperbaiki shockbreaker serta penambahan angin sehingga rebound dan kompresi shock tetap bagus.',
+      priceFrom: 400000,
+      priceTo: 1200000,
+      durationMinutes: 180,
+      benefits: 'Kenyamanan berkendara kembali, handling stabil, biaya lebih hemat',
+      image: '/images/Servis Kaki-Kaki-4.jpeg'
+    },
+    {
+      name: 'Rekondisi Tie Rod, Ball Joint, Long Tie Rod, Link Stabil',
+      category: 'Rekondisi',
+      shortDescription: 'Perbaikan komponen kaki-kaki mobil',
+      fullDescription: 'Komponen kaki-kaki ini berfungsi untuk menahan getaran yang terjadi pada mobil sehingga setir mobil tetap stabil ketika berjalan. Perbaikan kami meliputi press ulang, pemberian grease serta pergantian karet yang baru.',
+      priceFrom: 350000,
+      priceTo: 1000000,
+      durationMinutes: 150,
+      benefits: 'Setir stabil, getaran berkurang, komponen lebih awet',
+      image: '/images/Servis Kaki-Kaki-5.jpeg'
+    },
+    {
+      name: 'Penggantian Karet Suspensi Mobil',
+      category: 'Penggantian',
+      shortDescription: 'Ganti karet-karet suspensi yang aus',
+      fullDescription: 'Karet-karet pada suspensi memiliki fungsi penting untuk menahan goncangan. Seiring berjalannya waktu karet-karet pada mobil akan mengalami kerusakan seperti pecah, getas, sobek dan kering.',
+      priceFrom: 200000,
+      priceTo: 600000,
       durationMinutes: 120,
-      benefits: 'Harga spesial member, jadwal fleksibel, gratis konsultasi'
+      benefits: 'Getaran berkurang, suara kabin lebih senyap, handling presisi',
+      image: '/images/Servis Kaki-Kaki-6.jpeg'
+    },
+    {
+      name: 'Cuci Motor & Mobil, Car Polish & Detailing',
+      category: 'Perawatan',
+      shortDescription: 'Layanan cuci dan detailing profesional',
+      fullDescription: 'Layanan pencucian motor dan mobil serta polish dan detailing profesional. Kami menggunakan produk berkualitas untuk hasil maksimal bagi kendaraan Anda.',
+      priceFrom: 50000,
+      priceTo: 500000,
+      durationMinutes: 60,
+      benefits: 'Kendaraan bersih maksimal, cat mengkilap, perlindungan ekstra',
+      image: '/images/Polish and Coating-2.JPEG'
     }
   ];
 
   for (const service of services) {
     await db.run(
-      'INSERT INTO services (name, category, shortDescription, fullDescription, priceFrom, priceTo, durationMinutes, benefits) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      [service.name, service.category, service.shortDescription, service.fullDescription, service.priceFrom, service.priceTo, service.durationMinutes, service.benefits]
+      'INSERT INTO services (name, category, shortDescription, fullDescription, priceFrom, priceTo, durationMinutes, benefits, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [service.name, service.category, service.shortDescription, service.fullDescription, service.priceFrom, service.priceTo, service.durationMinutes, service.benefits, service.image]
     );
   }
 

@@ -2,14 +2,28 @@ import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import ServiceCard from '../components/ServiceCard'
 
+const backgroundImages = [
+  '/images/Servis Kaki-Kaki-1.jpeg',
+  '/images/Servis Kaki-Kaki-3.jpeg',
+  '/images/Servis Kaki-Kaki-5.jpeg',
+]
+
 export default function Home() {
   const [services, setServices] = useState([])
+  const [currentBg, setCurrentBg] = useState(0)
 
   useEffect(() => {
     fetch('/api/services')
       .then(res => res.json())
       .then(data => setServices(data.slice(0, 3)))
       .catch(err => console.error('Error:', err))
+  }, [])
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentBg(prev => (prev + 1) % backgroundImages.length)
+    }, 5000)
+    return () => clearInterval(interval)
   }, [])
 
   const handleBook = (service) => {
@@ -21,7 +35,13 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 md:px-12 flex items-center min-h-screen overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/images/photo-1.jpeg" alt="GarasiOase" className="w-full h-full object-cover opacity-30" />
+          {backgroundImages.map((img, idx) => (
+            <img key={img} src={img} alt="GarasiOase"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+                idx === currentBg ? 'opacity-30' : 'opacity-0'
+              }`}
+            />
+          ))}
           <div className="absolute inset-0 bg-gradient-to-r from-dark via-dark/80 to-dark/60"></div>
         </div>
         <div className="relative z-10 max-w-3xl">

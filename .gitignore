@@ -36,6 +36,14 @@ npm-debug.log*
 *.pptx
 *.ppt
 
+# SSH keys and secrets
+*.pem
+*.key
+
+# HEIC images (not web-compatible)
+*.HEIC
+*.heic
+
 # Root-level redundant files (duplicates live in Dev/v1.0/frontend/public/images/)
 /Garasi Oase Logo.jpeg
 /Garasi Oase-*.jpeg

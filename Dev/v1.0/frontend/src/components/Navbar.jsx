@@ -12,7 +12,7 @@ export default function Navbar() {
         <Link to="/" className="text-white hover:text-orange-400 transition">Beranda</Link>
         <Link to="/services" className="text-gray-400 hover:text-white transition">Layanan</Link>
         <Link to="/booking" className="text-gray-400 hover:text-white transition">Booking</Link>
-        <Link to="/membership" className="text-gray-400 hover:text-white transition">Keanggotaan</Link>
+        <Link to="/membership" className="text-gray-400 hover:text-white transition">Membership</Link>
         <Link to="/contact" className="text-gray-400 hover:text-white transition">Kontak</Link>
       </div>
 
