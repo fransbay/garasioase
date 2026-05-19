@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# SQLite database
+*.sqlite
+*.sqlite3
+*.db
+
+# Large binary / media files - keep only in public/images
+*.pptx
+*.ppt
+
+# Root-level redundant files (duplicates live in Dev/v1.0/frontend/public/images/)
+/Garasi Oase Logo.jpeg
+/Garasi Oase-*.jpeg
+/GarasiOase.html
+/Mock Up GarasiOase v1.0.pptx

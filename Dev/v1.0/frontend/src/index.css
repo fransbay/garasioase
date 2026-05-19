@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #d3961e;
+  --color-primary-dark: #b37e17;
+  --color-secondary: #33677c;
+  --color-dark: #0f171a;
+  --color-dark-surface: #162125;
+  --color-text-light: #e2e8f0;
+  --color-text-muted: #94a3b8;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  @apply bg-dark text-text-light overflow-x-hidden;
+  scroll-behavior: smooth;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-primary to-orange-400 bg-clip-text text-transparent;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-primary to-primary-dark text-white px-6 py-3 rounded-lg font-bold uppercase tracking-wider transition hover:-translate-y-0.5 hover:shadow-lg shadow-lg;
+}
+
+.btn-outline {
+  @apply border border-primary text-primary px-6 py-3 rounded-lg font-bold uppercase tracking-wider transition hover:bg-primary/10;
+}
+
+.card {
+  @apply bg-dark-surface border border-white/5 rounded-2xl transition hover:border-primary/30 hover:-translate-y-1;
+}
+
+.floating-wa {
+  @apply fixed bottom-8 right-8 bg-green-500 text-white rounded-full px-6 py-3 flex items-center gap-2 font-bold shadow-lg hover:scale-105 transition z-50;
+}
